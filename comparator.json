@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos41.erdos_41.variants.signed_multiset_diff_injective",
+    "Erdos41.erdos_41.variants.no_positive_regular_limit_odd",
+    "Erdos41.erdos_41.variants.no_positive_regular_limit",
+    "Erdos1191.erdos_1191.variants.golomb_liminf_le",
+    "Erdos1191.erdos_1191.variants.liminf_le_two_div_sqrt_log_two",
+    "Erdos1191.erdos_1191.variants.liminf_le",
+    "Erdos1191.erdos_1191.variants.lagrange_sq_polynomial_iff",
+    "Erdos1191.erdos_1191.variants.multi_block_bessel",
+    "Erdos158.erdos_158.variants.isSidon_sharp",
+    "Erdos158.erdos_158.variants.isSidon'"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
