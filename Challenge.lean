@@ -5,8 +5,13 @@ Authors: Aleksei Voskresenskii
 -/
 module
 
-public import Erdos41And1191.Defs
 public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Multiset.Basic
+public import Mathlib.Data.Set.Card
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Order.LiminfLimsup
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
 /-!
@@ -46,7 +51,31 @@ DeepMind's `formal-conjectures` (`Erdos41.NtupleCondition`, `IsSidon`, `Erdos158
 
 open Filter Set Real
 
+/-- A Sidon set is a set such that all pairwise sums of elements are distinct apart from
+coincidences forced by the commutativity of addition. -/
+def IsSidon {α : Type*} [AddCommMonoid α] (A : Set α) : Prop :=
+  ∀ i₁ ∈ A, ∀ j₁ ∈ A, ∀ i₂ ∈ A, ∀ j₂ ∈ A,
+    i₁ + i₂ = j₁ + j₂ → (i₁ = j₁ ∧ i₂ = j₂) ∨ (i₁ = j₂ ∧ i₂ = j₁)
+
+/-- A set `A ⊆ ℕ` is a `g`-Golomb ruler if every positive integer `d ≥ 1` has at most `g`
+representations as `a - b = d` with `a, b ∈ A` (`b < a`). For `g = 1`, `IsGolombRuler 1 A`
+is equivalent to `IsSidon A`. -/
+def IsGolombRuler (g : ℕ) (A : Set ℕ) : Prop :=
+  ∀ d : ℕ, 1 ≤ d →
+    {p : ℕ × ℕ | p.1 ∈ A ∧ p.2 ∈ A ∧ p.2 < p.1 ∧ p.1 - p.2 = d}.encard ≤ g
+
 namespace Erdos41
+
+/-- `NtupleCondition A n` says that the sum of `n` elements of `A` determines the summands,
+counted with multiplicity and up to permutation (`FormalConjectures/ErdosProblems/41.lean`). -/
+def NtupleCondition {α : Type} [AddCommMonoid α] (A : Set α) (n : ℕ) : Prop :=
+  ∀ I J : Multiset α,
+    (∀ i ∈ I, i ∈ A) →
+    (∀ j ∈ J, j ∈ A) →
+    I.card = n →
+    J.card = n →
+    I.sum = J.sum →
+    I = J
 
 /-- **Lemma 1 (Global Signed $(p, q)$-Multiset Difference Injectivity on $B_{p+q}$ Sets):**
 For any `B_{p+q}` set `A ⊆ ℕ`, the signed difference map `(P, Q) ↦ (P.sum : ℤ) - (Q.sum : ℤ)`
@@ -151,6 +180,11 @@ theorem erdos_1191.variants.multi_block_bessel {A : Set ℕ} (hAsid : IsSidon A)
 end Erdos1191
 
 namespace Erdos158
+
+/-- A set `A ⊆ ℕ` is said to be a `B₂[g]` set if for all `n`, the equation
+`a + a' = n, a ≤ a', a, a' ∈ A` has at most `g` solutions (`FormalConjectures/ErdosProblems/158.lean`). -/
+def B2 (g : ℕ) (A : Set ℕ) : Prop :=
+  ∀ n, {x : ℕ × ℕ | x.1 + x.2 = n ∧ x.1 ≤ x.2 ∧ x.1 ∈ A ∧ x.2 ∈ A}.encard ≤ g
 
 /-- **Sharp `2 / √(log 2)` Sidon Bound in `Erdos158` Normalization (`(A ∩ Iio N).ncard`):** -/
 theorem erdos_158.variants.isSidon_sharp {A : Set ℕ}

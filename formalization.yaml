@@ -146,10 +146,10 @@ review:
   reviewers:
     - "Aleksei Voskresenskii"
   notes: >-
-    Challenge.lean imports only Erdos41And1191.Defs (66 lines of verbatim formal-conjectures
-    definitions with zero sorry) and standard Mathlib Polynomial/ENNReal definitions. Verified
-    with lake --wfail build and #print axioms to depend exclusively on
-    [propext, Classical.choice, Quot.sound].
+    Challenge.lean imports only Mathlib modules and states the verbatim formal-conjectures
+    definitions (IsSidon, IsGolombRuler, Erdos41.NtupleCondition, Erdos158.B2) directly in
+    Challenge.lean with zero project-specific imports. Verified with lake --wfail build and
+    #print axioms to depend exclusively on [propext, Classical.choice, Quot.sound].
 
 alignment:
   namespace: "Erdos41"
