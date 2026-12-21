@@ -11,13 +11,13 @@ public import Erdos41And1191.PolynomAndBessel
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
 /-!
-# Sharp `2√g / √(log 2)` Lower-Density Bounds for Infinite $g$-Golomb Rulers and Sidon Sets
+# Explicit `2√g / √(log 2)` Lower-Density Bounds for Infinite $g$-Golomb Rulers and Sidon Sets
 
 Proves:
 - `Erdos1191.erdos_1191.variants.golomb_liminf_le` (*Proposition 2 / O'Bryant `arXiv:2606.28651v3`*);
-- `Erdos1191.erdos_1191.variants.liminf_le_two_div_sqrt_log_two` (*Sharp `2 / √(log 2)` Sidon bound*);
+- `Erdos1191.erdos_1191.variants.liminf_le_two_div_sqrt_log_two` (*O'Bryant's explicit `2 / √(log 2)` Sidon upper bound*);
 - `Erdos1191.erdos_1191.variants.liminf_le` (*Verbatim `FormalConjectures/ErdosProblems/1191.lean`*);
-- `Erdos158.erdos_158.variants.isSidon_sharp`; and
+- `Erdos158.erdos_158.variants.isSidon_two_div_sqrt_log_two`; and
 - `Erdos158.erdos_158.variants.isSidon'` (*Verbatim `FormalConjectures/ErdosProblems/158.lean`*).
 
 The proof is completely elementary and integral-free, combining discrete sliding-window
@@ -1318,7 +1318,7 @@ protected lemma le_four_mul_of_eventually_ge {g : ℕ} (_hg : 1 ≤ g) {A : Set 
 
 /-! ### Exported Theorems (`Erdos1191` and `Erdos158`) -/
 
-/-- **Proposition 2 (Sharp `2√g / √(log 2)` Lower-Density Bound for $g$-Golomb Rulers):** -/
+/-- **Proposition 2 (Explicit `2√g / √(log 2)` Lower-Density Upper Bound for $g$-Golomb Rulers):** -/
 theorem erdos_1191.variants.golomb_liminf_le {g : ℕ} (hg : 1 ≤ g) {A : Set ℕ}
     (hAg : IsGolombRuler g A) :
     liminf (fun x : ℕ ↦ ENNReal.ofReal
@@ -1400,7 +1400,7 @@ theorem erdos_1191.variants.golomb_liminf_le {g : ℕ} (hg : 1 ≤ g) {A : Set �
     mul_lt_mul_of_pos_right (pow_lt_pow_left₀ hc_gt hC₀_pos.le (by norm_num)) hlog2_pos
   linarith
 
-/-- **Sharp `2 / √(log 2)` Lower-Density Bound for Infinite Sidon Sets (`Erdős #1191`):** -/
+/-- **O'Bryant's Explicit `2 / √(log 2)` Lower-Density Upper Bound for Infinite Sidon Sets (`Erdős #1191`):** -/
 theorem erdos_1191.variants.liminf_le_two_div_sqrt_log_two {A : Set ℕ}
     (_hAinf : A.Infinite) (hAsid : IsSidon A) :
     liminf (fun x : ℕ ↦ ENNReal.ofReal
@@ -1423,8 +1423,8 @@ end Erdos1191
 
 namespace Erdos158
 
-/-- **Sharp `2 / √(log 2)` Sidon Bound in `Erdos158` Normalization (`(A ∩ Iio N).ncard`):** -/
-theorem erdos_158.variants.isSidon_sharp {A : Set ℕ}
+/-- **O'Bryant's Explicit `2 / √(log 2)` Sidon Upper Bound in `Erdos158` Normalization (`(A ∩ Iio N).ncard`):** -/
+theorem erdos_158.variants.isSidon_two_div_sqrt_log_two {A : Set ℕ}
     (_hAinf : A.Infinite) (hAsid : IsSidon A) :
     liminf (fun N : ℕ ↦ ENNReal.ofReal
       ((A ∩ .Iio N).ncard * (N : ℝ) ^ (- 1 / 2 : ℝ) * log N ^ (1 / 2 : ℝ))) atTop ≤
@@ -1576,6 +1576,6 @@ theorem erdos_158.variants.isSidon_sharp {A : Set ℕ}
 theorem erdos_158.variants.isSidon' {A : Set ℕ} (hAinf : A.Infinite) (hAsid : IsSidon A) :
     liminf (fun N ↦ ENNReal.ofReal ((A ∩ .Iio N).ncard * N ^ (- 1 / 2 : ℝ) * log N ^ (1 / 2 : ℝ)))
       atTop < ⊤ := by
-  exact lt_of_le_of_lt (erdos_158.variants.isSidon_sharp hAinf hAsid) ENNReal.ofReal_lt_top
+  exact lt_of_le_of_lt (erdos_158.variants.isSidon_two_div_sqrt_log_two hAinf hAsid) ENNReal.ofReal_lt_top
 
 end Erdos158

@@ -2,30 +2,29 @@
 version: "v0.4"
 
 project:
-  name: "Erdős Problems #41, #1191, and #158: Odd B_{2k+1} Regular-Growth Impossibility, Sharp 2/sqrt(log 2) Sidon Lower-Density Bound, and Multi-Block Bessel Orthogonality"
+  name: "Erdős Problems #41, #1191, and #158: Unconditional < 53/46 Infinite B_3 Lower-Density Bound, Odd B_{2k+1} Regular-Growth Impossibility, and 2/sqrt(log 2) Sidon / Golomb Lower-Density Bound"
   description: >-
     Machine-checked Lean 4 proofs (Mathlib v4.37.0, zero sorry, zero native_decide)
-    establishing ten theorems on Erdős Problem #41 ($500 prize, lower density of infinite B_3
-    and odd B_{2k+1} sets), Erdős Problem #1191 ($1,000 prize, lower density of infinite Sidon
-    and g-Golomb sequences), and Erdős Problem #158, aligned with verbatim definitions from
-    Google DeepMind's formal-conjectures repository:
-    (1) proves global injectivity of the signed multiset difference map (P, Q) |-> sum P - sum Q
-    on disjoint multisets of sizes (p, q) supported in any B_{p+q} set A subseteq Nat;
-    (2)–(3) proves that for every odd h = 2k + 1 >= 3 (and specifically for infinite B_3 sets in
+    establishing nine research theorems on Erdős Problem #41 ($500 prize, lower density of
+    infinite B_3 and odd B_{2k+1} sets), Erdős Problem #1191 ($1,000 prize, lower density of
+    infinite Sidon and g-Golomb sequences), and Erdős Problem #158, aligned with verbatim
+    definitions from Google DeepMind's formal-conjectures repository:
+    (1)–(2) proves unconditionally for every infinite B_3 set A subseteq Nat
+    (Erdos41.NtupleCondition A 3) that liminf_{N -> infty} |A cap [1, N]| / N^(1/3) < 53/46
+    in both the verbatim Real signature of FormalConjectures/ErdosProblems/41.lean (accompanied
+    by explicit IsBoundedUnder verification) and CompleteLattice ENNReal, via an asymmetric
+    (2, 1) harmonic variational kernel at lambda = 64/169 and a pure-rational shell certificate;
+    (3)–(4) proves that for every odd h = 2k + 1 >= 3 (and specifically for infinite B_3 sets in
     FormalConjectures/ErdosProblems/41.lean), if |A cap [1, N]| / N^(1/h) converges to c as
     N -> infty, then c = 0 (ruling out positive regular asymptotic growth A(N) ~ c N^(1/h) for
-    all odd B_{2k+1} sequences);
-    (4)–(8) gives an integral-free machine-checked proof of O'Bryant's sharp bound
+    all odd B_{2k+1} sequences); and
+    (5)–(9) gives an integral-free machine-checked proof of O'Bryant's explicit upper bound
     liminf_{x -> infty} (|A cap [1, x]| / sqrt(x) * sqrt(log x)) <= 2 * sqrt(g) / sqrt(log 2)
     for all g-Golomb rulers (g >= 1) and 2 / sqrt(log 2) for infinite Sidon sets, resolving the
     open sorry declaration erdos_1191.variants.liminf_le in FormalConjectures/ErdosProblems/1191.lean
-    and sharpening erdos_158.variants.isSidon' in FormalConjectures/ErdosProblems/158.lean
-    (improving constant 30 of PALOMAR-2026-12-15-000008 to 2 / sqrt(log 2) approx 2.4023);
-    (9) proves equivalence between unscaled Q[X] squared-polynomial moment inequalities and
-    pointwise g-Golomb difference bounds r(d) <= g; and
-    (10) proves the multi-block Bessel orthogonality inequality across pairwise disjoint finite
-    subsets of a Sidon set. The full liminf = 0 prize conjectures for Erdős #41 (h = 3) and
-    Erdős #1191 remain open.
+    and tightening erdos_158.variants.isSidon' in FormalConjectures/ErdosProblems/158.lean
+    (improving constant 30 of PALOMAR-2026-12-15-000008 to 2 / sqrt(log 2) approx 2.4023).
+    Erdős's full liminf = 0 prize conjectures for #41 (h = 3) and #1191 remain open.
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -42,14 +41,15 @@ sources:
       - "Aleksei Voskresenskii"
     id: "https://doi.org/10.5281/zenodo.25465347"
     type: "paper"
-    location: "Section 2 (Lemma 1, Theorem 1(b), Proposition 1(i)) and Section 4 (Proposition 2, Theorem 3(b), Theorem 4(c))"
+    location: "Section 2 (Theorem 1(b), Proposition 1(i)), Section 3 (Theorem 2: liminf |A cap [1, N]| / N^(1/3) < 53/46), and Section 4 (Proposition 2)"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     author_endorsement: "participated"
     note: >-
-      Companion research preprint by the same author proving Theorems 1–4 (including the
-      unconditional variational bound liminf |A cap [1, N]| / N^(1/3) < 53/46 certified over Q)
-      together with the integral-free discrete proofs formalized in this repository.
+      Companion research preprint by the same author proving the unconditional variational upper
+      bound liminf |A cap [1, N]| / N^(1/3) < 53/46 for infinite B_3 sets (Theorem 2), odd-order
+      B_{2k+1} regular-growth impossibility (Theorem 1(b)), and integral-free discrete
+      g-Golomb / Sidon lower-density bounds (Proposition 2), all machine-checked in this repository.
   - title: "Infinite g-Golomb rulers"
     authors:
       - "Kevin O'Bryant"
@@ -76,25 +76,33 @@ sources:
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/41.lean"
     relationship: "builds-on"
-    note: "Uses verbatim Erdos41.NtupleCondition and exact integrand (A cap Icc 1 N).ncard / (N : Real)^(1/3 : Real)."
+    note: >-
+      Uses verbatim Erdos41.NtupleCondition and exact integrand
+      (A cap Icc 1 N).ncard / (N : Real)^(1/3 : Real) to prove liminf < 53/46 and regular-growth
+      impossibility c = 0.
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1191.lean"
     relationship: "builds-on"
-    note: "Resolves Erdos1191.erdos_1191.variants.liminf_le verbatim and proves the sharp constant 2 / sqrt(log 2)."
+    note: >-
+      Resolves Erdos1191.erdos_1191.variants.liminf_le verbatim and proves O'Bryant's explicit
+      upper bound 2 / sqrt(log 2).
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/158.lean"
     relationship: "builds-on"
-    note: "Uses verbatim Erdos158.B2 and sharpens Erdos158.erdos_158.variants.isSidon' to <= ENNReal.ofReal (2 / sqrt(log 2))."
+    note: >-
+      Tightens Erdos158.erdos_158.variants.isSidon' to the explicit upper bound
+      <= ENNReal.ofReal (2 / sqrt(log 2)).
   - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000008"
     relationship: "other"
     note: >-
       PALOMAR-2026-12-15-000008 formalized erdos_41.variants.pairwise (h = 2) and
-      erdos_158.variants.isSidon' (< top via constant 30). This formalization proves odd-order
-      B_{2k+1} regular-growth impossibility (all k >= 1, including h = 3) and sharpens the
-      Sidon liminf constant to 2 / sqrt(log 2) approx 2.4023 across both 1191.lean and 158.lean.
+      erdos_158.variants.isSidon' (< top via constant 30). This formalization proves the
+      unconditional infinite-B_3 bound liminf < 53/46 (h = 3), odd-order B_{2k+1} regular-growth
+      impossibility (all k >= 1), and O'Bryant's explicit Sidon / g-Golomb constant
+      2 * sqrt(g) / sqrt(log 2) across both 1191.lean and 158.lean.
 
 status:
   scope: >-
-    Proves all ten theorems stated in Challenge.lean in Lean 4.37.0 against Mathlib v4.37.0
-    using zero sorry, zero native_decide, and only standard Lean axioms
+    Proves all nine research theorems stated in Challenge.lean in Lean 4.37.0 against Mathlib
+    v4.37.0 using zero sorry, zero native_decide, and only standard Lean axioms
     [propext, Classical.choice, Quot.sound]. Erdős's full liminf = 0 conjectures for #41 (h = 3)
     and #1191 remain open.
   sorry_count: 0
@@ -115,11 +123,11 @@ automation:
       framework: "Antigravity Voroshilov Club adversarial research roundtable + Lean 4.37.0"
       tool_setup: >-
         Human-directed mathematical discovery, adversarial quantifier/referee audit, exact
-        Python rational Fraction verification, and pure deductive Lean 4 formalization on
+        rational variational shell certification, and pure deductive Lean 4 formalization on
         local Windows workstation (Lean 4.37.0 / Mathlib v4.37.0), verified via lake --wfail
-        build and #print axioms.
+        build, #print axioms, and Comparator.
       cost:
-        wall_time: "~3 hours"
+        wall_time: "~5 hours"
         spend_usd: "not tracked"
         hardware: "local Windows workstation"
       prompting_notes: >-
@@ -129,17 +137,19 @@ automation:
 
 fidelity:
   divergences: >-
-    This Lean 4 repository formalizes Lemma 1 (global signed (p, q)-multiset difference
-    injectivity), Theorem 1(b) / Proposition 1(i) (impossibility of positive regular growth
-    lim |A cap [1, N]| / N^(1/h) = c > 0 for all odd h = 2k + 1 >= 3 and for infinite B_3 sets),
-    Proposition 2 (sharp 2 * sqrt(g) / sqrt(log 2) lower-density bound for g-Golomb rulers and
-    2 / sqrt(log 2) for infinite Sidon sets in Erdos1191 and Erdos158), Theorem 3(b) (Lagrange
-    Q[X] squared-polynomial equivalence), and Theorem 4(c) (multi-block Sidon Bessel
-    orthogonality). The continuous Gamma coupling inequality for 0 < m < M (Theorem 1(a)), the
-    unconditional variational upper bound liminf |A cap [1, N]| / N^(1/3) < 53/46 for infinite
-    B_3 sets (Theorem 2, certified over Q in verify_erdos_41_1191.py), the macroscopic
+    This Lean 4 repository formalizes the companion paper's three main infinite-sequence density
+    results in full: Theorem 2 (unconditional upper bound liminf |A cap [1, N]| / N^(1/3) < 53/46
+    for every infinite B_3 set A subseteq Nat, formalized in both Real and CompleteLattice ENNReal
+    via B3Kernel.lean, B3CertData.lean, and B3Liminf53Div46.lean), Theorem 1(b) / Proposition 1(i)
+    (impossibility of positive regular growth lim |A cap [1, N]| / N^(1/h) = c > 0 for all odd
+    h = 2k + 1 >= 3 and for infinite B_3 sets), and Proposition 2 (O'Bryant's explicit
+    2 * sqrt(g) / sqrt(log 2) lower-density upper bound for g-Golomb rulers and 2 / sqrt(log 2)
+    for infinite Sidon sets across Erdos1191 and Erdos158). Supporting barrier analyses from the
+    companion paper—the continuous Gamma coupling inequality (Theorem 1(a)), the macroscopic
     even-sequence profile barrier construction (Theorem 3(a)), and the cyclic Ruzsa–Welch–Costas
-    finite Sidon slice bound (Theorem 4(a)–(b)) are proved in the companion Zenodo paper.
+    finite Sidon slice bound (Theorem 4(a)–(b))—remain in the companion Zenodo paper, while
+    internal algebraic helpers (signed_multiset_diff_injective, lagrange_sq_polynomial_iff,
+    multi_block_bessel) are kept internal to Erdos41And1191 rather than exported in Challenge.lean.
 
 review:
   status: "self-assessed"
@@ -147,15 +157,27 @@ review:
     - "Aleksei Voskresenskii"
   notes: >-
     Challenge.lean imports only Mathlib modules and states the verbatim formal-conjectures
-    definitions (IsSidon, IsGolombRuler, Erdos41.NtupleCondition, Erdos158.B2) directly in
-    Challenge.lean with zero project-specific imports. Verified with lake --wfail build and
-    #print axioms to depend exclusively on [propext, Classical.choice, Quot.sound].
+    definitions (IsSidon, IsGolombRuler, Erdos41.NtupleCondition) directly in Challenge.lean
+    with zero project-specific imports. Declaration-by-declaration signature matching and
+    permitted-axiom verification ([propext, Classical.choice, Quot.sound], zero sorry, zero
+    native_decide) between Challenge and Solution are mechanically enforced by Comparator via
+    comparator.json. For Erdos41 Theorem 2 (< 53/46), both the verbatim Real liminf statement
+    from FormalConjectures/ErdosProblems/41.lean (backed by explicit IsBoundedUnder upper and
+    lower bounds in B3Liminf53Div46.lean) and the CompleteLattice ENNReal liminf statement are
+    included in Challenge.lean to prevent any ConditionallyCompleteLattice sSup edge-case
+    ambiguity. Statements were cross-checked against google-deepmind/formal-conjectures (41.lean,
+    1191.lean, 158.lean), O'Bryant (arXiv:2606.28651v3, arXiv:2607.23795v2), and
+    PALOMAR-2026-12-15-000008.
 
 alignment:
   namespace: "Erdos41"
   statements:
-    - source: "Global signed (p, q)-multiset difference injectivity on B_{p+q} sets (Lemma 1)"
-      lean: "Erdos41.erdos_41.variants.signed_multiset_diff_injective"
+    - source: "Unconditional upper bound liminf |A cap [1, N]| / N^(1/3) < 53/46 for infinite B_3 sets in Real (Theorem 2, FormalConjectures/ErdosProblems/41.lean signature)"
+      lean: "Erdos41.erdos_41.variants.liminf_lt_53_div_46"
+      module: "Solution"
+      status: "proved"
+    - source: "Unconditional upper bound liminf < 53/46 for infinite B_3 sets in CompleteLattice ENNReal (Theorem 2)"
+      lean: "Erdos41.erdos_41.variants.ennreal_liminf_lt_53_div_46"
       module: "Solution"
       status: "proved"
     - source: "Impossibility of positive regular growth for all odd B_{2k+1} sets, k >= 1 (Theorem 1(b) / Proposition 1(i))"
@@ -166,11 +188,11 @@ alignment:
       lean: "Erdos41.erdos_41.variants.no_positive_regular_limit"
       module: "Solution"
       status: "proved"
-    - source: "Sharp 2*sqrt(g)/sqrt(log 2) lower-density bound for g-Golomb rulers (Proposition 2 / O'Bryant Theorem 1.1)"
+    - source: "O'Bryant's explicit 2*sqrt(g)/sqrt(log 2) lower-density upper bound for g-Golomb rulers (Proposition 2 / O'Bryant Theorem 1.1)"
       lean: "Erdos1191.erdos_1191.variants.golomb_liminf_le"
       module: "Solution"
       status: "proved"
-    - source: "Sharp 2/sqrt(log 2) lower-density bound for infinite Sidon sets (Proposition 2, Erdős #1191)"
+    - source: "O'Bryant's explicit 2/sqrt(log 2) lower-density upper bound for infinite Sidon sets (Proposition 2, Erdős #1191)"
       lean: "Erdos1191.erdos_1191.variants.liminf_le_two_div_sqrt_log_two"
       module: "Solution"
       status: "proved"
@@ -178,16 +200,8 @@ alignment:
       lean: "Erdos1191.erdos_1191.variants.liminf_le"
       module: "Solution"
       status: "proved"
-    - source: "Unscaled Q[X] squared-polynomial equivalence with pointwise g-Golomb bounds (Theorem 3(b))"
-      lean: "Erdos1191.erdos_1191.variants.lagrange_sq_polynomial_iff"
-      module: "Solution"
-      status: "proved"
-    - source: "Multi-block Sidon Bessel orthogonality inequality (Theorem 4(c))"
-      lean: "Erdos1191.erdos_1191.variants.multi_block_bessel"
-      module: "Solution"
-      status: "proved"
-    - source: "Sharp 2/sqrt(log 2) Sidon lower-density bound in Erdos158 normalization"
-      lean: "Erdos158.erdos_158.variants.isSidon_sharp"
+    - source: "O'Bryant's explicit 2/sqrt(log 2) Sidon lower-density upper bound in Erdos158 normalization"
+      lean: "Erdos158.erdos_158.variants.isSidon_two_div_sqrt_log_two"
       module: "Solution"
       status: "proved"
     - source: "Finiteness of scaled infinite Sidon lower density (verbatim FormalConjectures/ErdosProblems/158.lean)"

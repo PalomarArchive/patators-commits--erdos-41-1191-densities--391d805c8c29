@@ -8,4 +8,7 @@ module
 public import Erdos41And1191.Defs
 public import Erdos41And1191.PolynomAndBessel
 public import Erdos41And1191.OddRegularGrowth
+public import Erdos41And1191.B3Kernel
+public import Erdos41And1191.B3CertData
+public import Erdos41And1191.B3Liminf53Div46
 public import Erdos41And1191.GolombLiminf
